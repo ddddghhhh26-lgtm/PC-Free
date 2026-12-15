@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -e
 
+if ! pgrep -f "http.server 8007" >/dev/null 2>&1; then
+  nohup python3 -m http.server 8007 --directory /tmp >/tmp/pcfree-http.log 2>&1 &
+fi
+
 df -h > /tmp/pcfree-df.txt
 sudo mkdir -p /tmp/docker-data
 printf '{\n  "data-root": "/tmp/docker-data"\n}\n' | sudo tee /etc/docker/daemon.json >/dev/null
