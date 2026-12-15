@@ -17,6 +17,8 @@
     "--device=/dev/kvm",
     "--device=/dev/net/tun"
   ],
+  "onCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start-vm.sh",
   "forwardPorts": [8006],
   "portsAttributes": {
     "8006": {
