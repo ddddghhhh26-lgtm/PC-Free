@@ -1,0 +1,22 @@
+{
+  "name": "PC-Free Windows 10 Cloud PC",
+  "service": "windows",
+  "dockerComposeFile": "codespaces.yml",
+  "containerEnv": {
+    "VERSION": "10"
+  },
+  "forwardPorts": [8006],
+  "portsAttributes": {
+    "8006": {
+      "label": "Windows Desktop",
+      "onAutoForward": "notify"
+    },
+    "3389": {
+      "onAutoForward": "ignore"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
+  "shutdownAction": "none"
+}
