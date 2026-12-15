@@ -19,11 +19,15 @@
   ],
   "onCreateCommand": "bash .devcontainer/setup.sh",
   "postStartCommand": "bash .devcontainer/start-vm.sh",
-  "forwardPorts": [8006],
+  "forwardPorts": [8006, 8007],
   "portsAttributes": {
     "8006": {
       "label": "Windows Desktop",
       "onAutoForward": "notify"
+    },
+    "8007": {
+      "label": "Quickstart Diagnostics",
+      "onAutoForward": "ignore"
     }
   },
   "otherPortsAttributes": {

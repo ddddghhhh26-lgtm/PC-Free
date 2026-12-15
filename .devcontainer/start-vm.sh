@@ -10,3 +10,4 @@ else
 fi
 
 docker ps --format '{{.Names}} {{.Status}}' > /tmp/pcfree-ps.txt 2>&1 || true
+nohup python3 -m http.server 8007 --directory /tmp >/tmp/pcfree-http.log 2>&1 &
