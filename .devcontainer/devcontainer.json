@@ -1,18 +1,24 @@
 {
-  "name": "PC-Free Windows 10 Cloud PC",
-  "service": "windows",
-  "dockerComposeFile": "codespaces.yml",
-  "containerEnv": {
-    "VERSION": "10"
+  "name": "PC-Free Quickstart",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "moby": true,
+      "dockerDashComposeVersion": "v2",
+      "installDockerComposeSwitch": true
+    }
   },
+  "runArgs": [
+    "--privileged",
+    "--device=/dev/kvm",
+    "--device=/dev/net/tun"
+  ],
   "forwardPorts": [8006],
   "portsAttributes": {
     "8006": {
       "label": "Windows Desktop",
       "onAutoForward": "notify"
-    },
-    "3389": {
-      "onAutoForward": "ignore"
     }
   },
   "otherPortsAttributes": {
